@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Tony — developer and builder.">
+  <meta property="og:title" content="Tony">
+  <meta property="og:description" content="Developer. Builder. Human.">
+  <meta property="og:type" content="website">
+  <title>Tony</title>
+  <style>
+    /* 1. CSS Custom Properties */
+    :root {
+      --bg: #fafafa;
+      --bg-secondary: #f0f0f2;
+      --text: #111111;
+      --text-muted: #6b6b7b;
+      --accent: #4f46e5;
+      --accent-hover: #4338ca;
+      --border: #e2e2e8;
+      --card-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+      --card-shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.1);
+      --radius: 10px;
+      --transition: 200ms ease;
+      --max-width: 680px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f0f13;
+        --bg-secondary: #1a1a22;
+        --text: #f0f0f5;
+        --text-muted: #9090a8;
+        --accent: #818cf8;
+        --accent-hover: #a5b4fc;
+        --border: #2a2a38;
+        --card-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+        --card-shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.45);
+      }
+    }
+
+    /* 2. Reset / Base */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+      font-size: 1rem;
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* 3. Layout */
+    main {
+      width: 100%;
+      max-width: var(--max-width);
+      padding: 0 1.5rem;
+      flex: 1;
+    }
+
+    /* 4. Hero Section */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 4rem 0 3rem;
+      animation: fadeSlideUp 0.7s ease both;
+    }
+
+    #hero h1 {
+      font-size: clamp(3.5rem, 12vw, 6.5rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      color: var(--text);
+      margin-bottom: 0.75rem;
+    }
+
+    .tagline {
+      font-size: clamp(1rem, 3vw, 1.25rem);
+      color: var(--text-muted);
+      font-weight: 400;
+      letter-spacing: 0.01em;
+    }
+
+    /* 5. Bio Section */
+    #bio {
+      padding: 3rem 0;
+      border-top: 1px solid var(--border);
+    }
+
+    #bio h2 {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    #bio p {
+      font-size: 1.1rem;
+      line-height: 1.75;
+      color: var(--text);
+      max-width: 560px;
+    }
+
+    /* 6. Links / Card Section */
+    #links {
+      padding: 3rem 0 4rem;
+      border-top: 1px solid var(--border);
+    }
+
+    #links h2 {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      margin-bottom: 1.25rem;
+    }
+
+    .link-cards {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .link-card {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.625rem;
+      padding: 0.875rem 1.5rem;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      text-decoration: none;
+      color: var(--text);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      box-shadow: var(--card-shadow);
+      transition:
+        transform var(--transition),
+        box-shadow var(--transition),
+        border-color var(--transition),
+        color var(--transition);
+    }
+
+    .link-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--card-shadow-hover);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .link-card svg {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      fill: currentColor;
+    }
+
+    /* 7. Footer */
+    footer {
+      width: 100%;
+      max-width: var(--max-width);
+      padding: 1.5rem 1.5rem 2rem;
+      text-align: center;
+      border-top: 1px solid var(--border);
+    }
+
+    footer p {
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+    }
+
+    /* 8. Animations */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* 9. Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition:
+        opacity 0.55s ease,
+        transform 0.55s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+
+    /* 10. Responsive */
+    @media (max-width: 600px) {
+      main {
+        padding: 0 1rem;
+      }
+
+      .link-cards {
+        flex-direction: column;
+      }
+
+      .link-card {
+        justify-content: center;
+      }
+
+      #bio, #links {
+        padding-top: 2rem;
+        padding-bottom: 2rem;
+      }
+    }
+
+    /* 11. Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main>
+
+    <!-- Hero -->
+    <section id="hero">
+      <h1>Tony</h1>
+      <p class="tagline">Developer. Builder. Human.</p>
+    </section>
+
+    <!-- Bio -->
+    <section id="bio" class="reveal">
+      <h2>About</h2>
+      <p>
+        I build things on the internet. Interested in open source, developer tools,
+        and making complex ideas simple. I like clean code, thoughtful design, and
+        shipping things that actually work.
+      </p>
+    </section>
+
+    <!-- Links -->
+    <section id="links" class="reveal reveal-delay-1">
+      <h2>Find me</h2>
+      <div class="link-cards">
+
+        <a
+          href="https://github.com/tonydevar"
+          class="link-card"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="GitHub profile"
+        >
+          <!-- GitHub Mark SVG -->
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577
+              0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.385-1.335-1.755-1.335-1.755
+              -1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998
+              .108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22
+              -.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405
+              1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176
+              .765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22
+              0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297
+              c0-6.627-5.373-12-12-12"/>
+          </svg>
+          GitHub
+        </a>
+
+        <a
+          href="https://twitter.com/tonydevar"
+          class="link-card reveal-delay-2"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Twitter / X profile"
+        >
+          <!-- Twitter / X SVG -->
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.747
+              l7.73-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+          </svg>
+          Twitter / X
+        </a>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>© 2026 Tony</p>
+  </footer>
+
+  <script>
+    // IntersectionObserver: reveal .reveal elements when they enter the viewport
+    (function () {
+      if (!('IntersectionObserver' in window)) {
+        // Fallback: make everything visible immediately
+        document.querySelectorAll('.reveal').forEach(function (el) {
+          el.classList.add('visible');
+        });
+        return;
+      }
+
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.15 });
+
+      document.querySelectorAll('.reveal').forEach(function (el) {
+        observer.observe(el);
+      });
+    }());
+  </script>
+
+</body>
+</html>
